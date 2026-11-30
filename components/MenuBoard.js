@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import MenuCard from '@/components/MenuCard';
+import Cart from "@/components/Cart";
 
 const categories = [
   {key:'all', label:'전체'},
@@ -15,14 +16,45 @@ export default function MenuBoard({ menus }) {
   const [keyword, setKeyword] = useState('');
   const [category, setCategory] = useState('all');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [cart, setCart] = useState([]);
 
   const filtered = menus
     .filter((menu) => category === 'all' || menu.category === category)
     .filter((menu) => menu.name.includes(keyword.trim()))
-    .filter((m) => !onlyAvailable || !m.soldOut);    
+    .filter((m) => !onlyAvailable || !m.soldOut);
+    
+  function addToCart(menu){
+    const found = cart.find((item) => item.id === menu.id);
+
+    if(found){
+      changeQty(menu.id, 1);
+    }else{
+      setCart([...cart, {id: menu.id, name: menu.name, price: menu.price, qty: 1}]);
+    }
+  }
+
+  function changeQty(id, diff){
+    setCart(
+      cart  
+        .map((item) => (item.id === id ? { ...item, qty: item.qty + diff} : item))
+        .filter((item) => item.qty > 0)
+    );
+  }
+  function removeItem(id){
+    setCart(cart.filter((item) => item.id !== id));
+  }
+  function clearCart(){
+    setCart([]);
+  }
 
   return (
     <section>
+      <Cart 
+        cart={cart}
+        onChangeQty={changeQty}
+        onRemove={removeItem}
+        onClear={clearCart}
+      />
       <input
         className="search"
         type="text"
@@ -56,7 +88,7 @@ export default function MenuBoard({ menus }) {
       ) : (
         <div className="menu-grid">
           {filtered.map((menu) => (
-            <MenuCard key={menu.id} {...menu} />
+            <MenuCard key={menu.id} {...menu} onAdd={ () => addToCart(menu) }/>
           ))}
         </div>
       )}
