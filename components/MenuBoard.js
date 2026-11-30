@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import MenuCard from '@/components/MenuCard';
 import Cart from "@/components/Cart";
 
@@ -12,11 +12,26 @@ const categories = [
   {key:'bakery', label:'🥖 베이커리'}
 ];
 
+const STORAGE_KEY = 'luna-cart';
+
 export default function MenuBoard({ menus }) {
   const [keyword, setKeyword] = useState('');
   const [category, setCategory] = useState('all');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  }, [cart]);
+
+   useEffect(() => {
+    document.title = totalQty > 0 ? `(${totalQty}) 루나 카페` : '루나 카페 메뉴판';
+  }, [totalQty]);
 
   const filtered = menus
     .filter((menu) => category === 'all' || menu.category === category)

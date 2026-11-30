@@ -4,6 +4,7 @@ import menus from "@/data/menus";
 import categories from "@/data/categories";
 import StampCard from "@/components/StampCard";
 import MenuBoard from "@/components/MenuBoard";
+import MenuBoardNoSSR from '@/components/MenuBoardNoSSR'
 
 
 export default function Home() {
@@ -16,7 +17,7 @@ export default function Home() {
       <h1>☕ 루나 카페</h1>
       <p>전체 {menus.length}개 · 주문가능 {available.length}개</p>
       <StampCard/>
-      <MenuBoard menus={menus}/>
+      <MenuBoardNoSSR menus={menus}/>
     </main>
   );
 }
