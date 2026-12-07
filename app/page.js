@@ -5,10 +5,12 @@ import categories from "@/data/categories";
 import StampCard from "@/components/StampCard";
 import MenuBoard from "@/components/MenuBoard";
 import MenuBoardNoSSR from '@/components/MenuBoardNoSSR'
+import { getMenus } from "@/lib/menus";
 
 
-export default function Home() {
-
+export default async function Home() {
+  
+  const menus = await getMenus();
   const available = menus.filter((menu) => !menu.soldOut);
   const newMenus = menus.filter((menu) => menu.isNew);
 

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import {notFound} from "next/navigation";
-import menus from "@/data/menus";
+import { getMenu } from "@/lib/menus";
 
 export default function MenuDetailPage({params}){
     return (
@@ -16,7 +16,7 @@ export default function MenuDetailPage({params}){
 
 async function MenuDetail({params}){
     const {id} = await params;
-    const menu = menus.find((m)=> m.id === Number(id));
+    const menu = await getMenu(id);
 
     if (!menu) notFound();
 
