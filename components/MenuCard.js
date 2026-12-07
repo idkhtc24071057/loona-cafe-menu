@@ -1,10 +1,12 @@
 import OrderButton from "@/components/OrderButton";
 import LikeButton from "@/components/LikeButton";
+import Link from 'next/link';
 
-export default function MenuCard({emoji='☕', name, price, desc, isNew = false, soldOut = false, onAdd, }){
+export default function MenuCard({id, emoji='☕', name, price, desc, isNew = false, soldOut = false, onAdd, }){
     return(
         <div className={soldOut ? 'card soldout' : 'card'}>
-            <h3>{emoji}{name}
+            <h3>
+                <Link href={`/menu/${id}`}>{emoji} {name}</Link>
                 {isNew && <span className="badge">NEW</span>}
             </h3>
 
