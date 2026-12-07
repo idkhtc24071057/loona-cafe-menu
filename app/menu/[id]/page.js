@@ -2,6 +2,19 @@ import { Suspense } from "react";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import { getMenu } from "@/lib/menus";
+import menus from '@/data/menus';
+
+
+
+export function generateStaticParams() {
+  return menus.map((menu) => ({ id: String(menu.id) }));
+}
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const menu = await getMenu(id);
+  return { title: menu ? menu.name : '없는 메뉴' };
+}
 
 export default function MenuDetailPage({params}){
     return (

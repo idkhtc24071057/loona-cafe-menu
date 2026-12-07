@@ -1,3 +1,7 @@
+export const metadata = {
+  title: '카페 소개',                  
+};
+
 export default function About() {
   return (
     <main>
